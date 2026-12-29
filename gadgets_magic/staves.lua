@@ -34,6 +34,10 @@ gadgets.register_gadget({
 
     custom_wear = true,
     custom_on_use = function(itemstack, user, pointed_thing)
+
+        if type(user) ~= "userdata" then return end
+        if not user:is_player() then return end
+
         local pos = minetest.get_pointed_thing_position(pointed_thing)
         if not pos then return end
         local node = minetest.get_node_or_nil(pos)
@@ -120,6 +124,8 @@ gadgets.register_gadget({
     custom_on_use = function(itemstack, user, pointed_thing)
 
         if not user then return end
+        if type(user) ~= "userdata" then return end
+        if not user:is_player() then return end
 
         if not pointed_thing or pointed_thing and pointed_thing.type ~= "node" then
             return
