@@ -63,6 +63,8 @@ end
 local function gadgets_on_use(itemstack, user, pointed_thing, def)
 
     if not user then return end
+    if type(user) ~= "userdata" then return end
+    if not user:is_player() then return end
 
     local playername = user:get_player_name()
     local inv = user:get_inventory()
