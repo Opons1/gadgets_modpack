@@ -1,0 +1,6 @@
+globals = {
+    "core",
+    "globals",
+    "gadgets",
+
+}
