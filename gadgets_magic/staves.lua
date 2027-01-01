@@ -183,7 +183,7 @@ gadgets.register_gadget({
                         not core.registered_nodes[node.name].liquidtype) and
                         not earth_staff_blacklist[node.name] and
                         core.registered_nodes[node.name].diggable ~= false then
-                            local tile = core.registered_nodes[node.name].tiles[1] or "tnt_smoke.png"
+                            local tile = core.registered_nodes[node.name] and core.registered_nodes[node.name].tiles and core.registered_nodes[node.name].tiles[1] or "tnt_smoke.png"
                             local glow = core.registered_nodes[node.name].light_source or 0
                             core.dig_node(t_pos, user)
                             core.add_particlespawner({
