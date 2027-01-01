@@ -68,7 +68,7 @@ gadgets.register_gadget({
             end
         end
         if success then
-            local tile = core.registered_nodes[node.name].tiles[1] or "tnt_smoke.png"
+            local tile = core.registered_nodes[node.name] and core.registered_nodes[node.name].tiles and core.registered_nodes[node.name].tiles[1] or "tnt_smoke.png"
             core.add_particlespawner({
                 amount = 32,
                 time = 0.05,
